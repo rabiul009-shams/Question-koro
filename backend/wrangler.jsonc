@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  "name": "question-koro-ai",
+  "main": "cloudflare-worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://rabiul009-shams.github.io",
+    "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it"
+  },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "10701",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    }
+  ]
+}
