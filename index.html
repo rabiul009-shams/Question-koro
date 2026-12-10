@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Question koro — a polished AI chat assistant with conversation history, multilingual conversations, voice controls, image creation, and optional secure AI integration." />
+  <meta property="og:title" content="Question koro — Your AI Assistant" />
+  <meta property="og:description" content="Ask questions, explore ideas, write and learn with Question koro." />
+  <title>Question koro — Ask anything.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/monochrome.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-theme="light">
+  <a class="skip-link" href="#composer">Skip to chat input</a>
+  <div class="app" id="app">
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="side-head">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><path d="M15 4.5c-5.7 0-10.4 4-10.4 9 0 2.5 1.5 4.8 4 6.5l-1.1 5.3 5.7-2.6c.6.1 1.2.1 1.8.1 5.7 0 10.4-4 10.4-9S20.7 4.5 15 4.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m11 14.6 2.8 2.8 5.5-5.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Question <em>koro</em></strong><small>ASK • CREATE • DISCOVER</small></div></div>
+        <button class="icon-btn sidebar-close" id="closeSidebar" title="Close sidebar" aria-label="Close sidebar"><span aria-hidden="true">✕</span></button>
+      </div>
+      <button class="new-chat" id="newChatBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New chat <span>⌘ K</span></button>
+      <div class="history-head"><span>YOUR CONVERSATIONS</span><button id="clearAllBtn" class="tiny-btn" title="Delete all conversations" aria-label="Delete all conversations">Clear</button></div>
+      <nav class="history-list" id="historyList" aria-label="Saved conversations"></nav>
+      <div class="sidebar-bottom"><div class="mini-card"><div class="mini-icon">✦</div><div><strong>Every question matters</strong><p>Chat, create pictures & learn in your language.</p></div></div><button class="side-row" id="settingsBtn"><span aria-hidden="true">⚙</span><span>Settings</span><span class="chevron">›</span></button><div class="local-tag"><span class="status-dot"></span> <span id="sidebarMode">Local demo mode</span></div></div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menuBtn" title="Open sidebar" aria-label="Open sidebar"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="model-label" id="modelBtn" title="Connection settings"><span>Question koro</span><b>AI</b><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button></div><div class="top-right"><span class="lang-pill">ANY LANGUAGE</span><span class="mode-pill"><span id="modeDot"></span><span id="modeLabel">DEMO MODE</span></span><button class="icon-btn theme-btn" id="themeBtn" title="Toggle appearance" aria-label="Toggle appearance">☀</button><button class="icon-btn new-top" id="newChatTop" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
+      <main class="chat-main" id="chatMain">
+        <div class="scroll-area" id="scrollArea"><div class="chat-inner" id="chatInner">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orbit"><span class="welcome-star star1">✦</span><span class="welcome-star star2">✳</span><div class="welcome-mark"><svg viewBox="0 0 30 30" fill="none"><path d="M15 4.5c-5.7 0-10.4 4-10.4 9 0 2.5 1.5 4.8 4 6.5l-1.1 5.3 5.7-2.6c.6.1 1.2.1 1.8.1 5.7 0 10.4-4 10.4-9S20.7 4.5 15 4.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m11 14.6 2.8 2.8 5.5-5.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="welcome-star star3">✧</span></div>
+            <div class="welcome-eyebrow"><span></span> YOUR IDEAS START HERE <span></span></div>
+            <h1>Ask me <span>anything.</span><br>Imagine <span>everything.</span></h1>
+            <p>বাংলা, English, हिंदी, العربية, Español — speak your language.<br/>Ask questions, write, code, create images and explore ideas.</p>
+            <div class="suggestion-grid" id="suggestions">
+              <button class="suggestion" data-prompt="Explain artificial intelligence in simple Bengali"><span class="suggestion-icon lavender">✦</span><span><strong>Learn something new</strong><small>Explain AI in simple Bengali</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="Give me 5 creative ideas for a student website project"><span class="suggestion-icon peach">◈</span><span><strong>Get creative ideas</strong><small>Inspiration for my next project</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="Write a professional email requesting an internship"><span class="suggestion-icon mint">✎</span><span><strong>Write better</strong><small>A professional internship email</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="Create a 7-day study plan for web development"><span class="suggestion-icon blue">▦</span><span><strong>Make a plan</strong><small>A 7-day web development plan</small></span><span class="suggestion-arrow">↗</span></button>
+            </div>
+            <div class="capability-tags"><span>🌍 Multilingual chat</span><span>AI images</span><span>Voice input</span><span>✨ Creative writing</span></div><div class="demo-notice" id="demoNotice"><span>ⓘ</span> This is a <strong>local demonstration</strong>. Connect a secure AI backend in Settings for real AI answers and image generation.</div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite" aria-label="Chat messages"></div>
+          <div id="thinking" class="thinking hidden" aria-label="Assistant thinking"><span class="thinking-avatar">✳</span><span class="thinking-dot"></span><span class="thinking-dot"></span><span class="thinking-dot"></span></div>
+        </div></div>
+        <div class="composer-wrap" id="composerWrap"><form id="chatForm" class="composer"><label for="prompt" class="sr-only">Ask a question</label><textarea id="prompt" rows="1" maxlength="12000" placeholder="Ask Question koro anything..." autocomplete="off"></textarea><div class="composer-bottom"><div class="composer-tools"><button type="button" class="tool-btn" id="imageModeBtn" title="Switch to AI image generation" aria-label="Generate an image" aria-pressed="false">🎨</button><button type="button" class="tool-btn" id="voiceBtn" title="Dictate with microphone (browser support required)" aria-label="Dictate question">🎙</button><button type="button" class="tool-btn" id="attachBtn" title="Attach a text file" aria-label="Attach a text file"><svg viewBox="0 0 24 24"><path d="m20.5 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l9-9a3.5 3.5 0 0 1 5 5l-9.1 9a2 2 0 0 1-2.8-2.8l7.7-7.7"/></svg></button><span class="input-hint" id="composerHint">Shift + Enter for a new line</span></div><button type="submit" id="sendBtn" class="send-btn" aria-label="Send message" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></form><div class="attachment-chip hidden" id="attachmentChip"></div><div class="intent-status hidden" id="intentStatus">🎨 IMAGE MODE · Describe the image you want to create. <button id="exitImageMode" type="button">Exit</button></div><p class="footer-hint">Question koro may make mistakes. Verify important information. <span id="footerMode">Demo replies are illustrative.</span></p></div>
+      </main>
+    </div>
+  </div>
+  <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.html,.css,.js,text/*,application/json" hidden />
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <dialog id="settingsDialog" class="settings-dialog"><div class="dialog-head"><div><span class="dialog-tag">PERSONALIZE YOUR SPACE</span><h2>Settings</h2></div><button id="closeSettings" class="icon-btn" aria-label="Close settings">✕</button></div><div class="setting-section"><h3>Appearance</h3><div class="segmented" role="group" aria-label="Theme"><button data-theme-option="dark">☾ Dark</button><button data-theme-option="light" class="selected">☀ Light</button></div></div><div class="setting-section"><h3>Voice and language</h3><p class="setting-note">In AI mode, Question koro follows the language you write in. For voice dictation, select the recognition language supported by your browser.</p><label class="setting-label" for="speechLang">Voice recognition language</label><select id="speechLang" class="setting-select"><option value="bn-BD">বাংলা (Bangladesh)</option><option value="en-US">English</option><option value="hi-IN">हिन्दी</option><option value="ar-SA">العربية</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="ja-JP">日本語</option><option value="de-DE">Deutsch</option><option value="ur-PK">اردو</option></select></div><div class="setting-section"><h3>AI connection</h3><p class="setting-note">GitHub Pages is static. Real AI responses require a secure server endpoint. Never put an API key in browser code.</p><label class="setting-label" for="endpointInput">Backend endpoint URL (HTTPS)</label><input id="endpointInput" placeholder="https://your-worker.example.workers.dev/chat" type="url" autocomplete="off" spellcheck="false"/><p class="setting-tip">Leave empty for offline demo replies. Connect your own HTTPS backend implementing the chat + image APIs described in README. API keys belong on the server only.</p><div class="settings-actions"><button id="disconnectBtn" class="secondary-btn">Use demo mode</button><button id="saveSettings" class="primary-small">Save settings</button></div></div><div class="settings-foot">Question koro · AI Chatbot Lab Project 07<br/>Conversations are stored in this browser only.</div></dialog>
+  <dialog id="confirmDialog" class="confirm-dialog"><h2 id="confirmTitle">Delete conversations?</h2><p id="confirmText">This action cannot be undone.</p><div class="confirm-actions"><button id="cancelConfirm" class="secondary-btn">Cancel</button><button id="acceptConfirm" class="danger-btn">Delete</button></div></dialog>
+</body>
+</html>
