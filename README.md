@@ -1,82 +1,104 @@
-# Question koro — Monochrome Premium Edition
+# Question koro — Premium Black & White AI Chatbot
 
-Default appearance: **clean white and black**, with an optional black dark mode. New visual theme is in `assets/monochrome.css`; the underlying chat, multilingual, image-generation, voice and secure backend functionality is retained. Existing visitors may need to choose **Light** in Settings if a previous dark-mode preference was saved.
+ChatGPT-inspired multilingual learning assistant website, deployed on **GitHub Pages**, with an optional **free-tier AI backend** powered by **Cloudflare Workers AI**.
 
-# Question koro 2.0 — Multilingual AI & Image Studio
+## What works
 
-**Lab Project No. 7 — AI Chatbot**
+- Premium monochrome light/dark interface
+- Multiple chats stored in browser localStorage, copy, regenerate, delete
+- Mobile chat interface, Markdown-formatted responses, typing state
+- Voice dictation and text-to-speech when your browser supports them
+- Real AI replies after connecting a **deployed Cloudflare Worker**
+- Bengali, English, Hindi, Arabic and other languages (quality depends on model)
+- Image mode UI, **but free backend does not generate images** (it returns a clear error)
 
-A responsive, ChatGPT-inspired website called **Question koro**. It combines a warm messaging interface, conversation history, image creation mode, optional browser voice tools, light/dark themes and a secure *optional* AI backend.
+**Important:** The GitHub Pages site alone is not a real AI chatbot. You must deploy the Worker and connect its URL to activate AI answers. The free allowance is subject to usage limits and model availability; no claim of unlimited questions or free image generation is made.
 
-## What's included
+## Setup: Free AI chat with Cloudflare Workers AI
 
-- Beautiful ChatGPT-like chat interface with New Chat, Rename, Delete and local history
-- **Multilingual text conversations:** works with any language accepted by the connected model. System prompt tells the model to reply in the user's language; translations may vary in accuracy.
-- **Image creation mode** (🎨 button): after connecting the AI backend, describe a picture and generate an image. Generated images are downloadable. Images are held only in temporary browser memory, not saved to localStorage; download before refreshing.
-- **Voice dictation** (🎙 button): uses Web Speech API when the browser supports it. Select the recognizer language in Settings. Browser voice recognition may be unavailable and may use third-party cloud services.
-- **Read-aloud replies:** use the Listen button below AI responses when Web Speech synthesis is supported. Quality/languages depend on available voices.
-- Responsive mobile sidebar and chat composer; copy answers, code snippets, regenerate responses
-- Local text-file attachment for context (.txt / .md / .csv / .json / .html / .css / .js up to 30 KB)
-- GitHub Pages static frontend; Cloudflare Worker example for optional paid AI integration
+Cloudflare Workers AI includes a limited daily free inference allocation. **No separate OpenAI/Gemini API key** is needed for this integration.
 
-## Important — demo vs. real AI
+### Step 1 — Create an account
 
-GitHub Pages alone **cannot securely call a paid AI provider**. Without configuring a backend, *Question koro operates in demo mode* with a limited number of predefined replies. **Demo mode cannot answer arbitrary questions or create images**. Its image mode explains how to connect the backend, rather than showing fake images.
+Go to <https://dash.cloudflare.com/> and create/sign in to a Cloudflare account.
 
-With the example Cloudflare Worker deployed correctly, Question koro can call an AI text model for replies in Bengali, English, Hindi, Arabic, Spanish, Japanese and many other languages; results depend on model capability. Image generation also requires permission and available billing for an image model.
+### Step 2 — Deploy the backend (recommended CLI path)
 
-No API key is bundled or embedded in the website. Provider billing is separate from a ChatGPT subscription.
+Download or clone this repository, install Node.js if needed, then in the project root run:
 
-## Secure backend setup (developer steps)
-
-1. Create a Cloudflare account and Worker. Use `backend/cloudflare-worker.js` as the Worker source.
-2. Configure a **secret** `OPENAI_API_KEY` inside Cloudflare Worker settings, not in the GitHub repo or browser code.
-3. Set `ALLOWED_ORIGIN=https://YOUR_USERNAME.github.io` (origin only, no path).
-4. For image generation, opt in with `ENABLE_IMAGES=true` (otherwise /image explicitly returns disabled). Optional: set `OPENAI_MODEL` and `IMAGE_MODEL` to models enabled for your API account. Defaults in the example: `gpt-4.1-mini`, `gpt-image-1-mini`.
-5. **Before making your backend public, enforce authentication, Turnstile / anti-bot checks, server-side rate limiting, request quotas/budget caps, and monitoring.** CORS is not authentication and a public Worker using a paid API key can be abused. The Worker optionally uses `RATE_LIMITER` Cloudflare binding, but an app open to the world needs more protection than an optional IP limiter.
-6. Deploy the Worker over HTTPS and enter **the full `/chat` URL** in Question koro → Settings → AI connection. Example: `https://your-worker.example.workers.dev/chat`. The frontend derives `/image` from the same base.
-7. Test real AI chat and picture generation. A backend configured incorrectly returns an error rather than a fake success message.
-
-### API contract
-
-**POST `/chat`**
-
-```json
-{"messages":[{"role":"user","content":"বাংলায় উত্তর দাও: AI কী?"}]}
+```sh
+npx wrangler login
+npx wrangler deploy --config backend/wrangler.jsonc
 ```
 
-Returns `{"reply":"..."}`.
+The config defines the Worker `question-koro-ai`, Workers AI binding `AI`, request rate limiter `RATE_LIMITER`, and an exact allowed origin for this GitHub Pages website. If Cloudflare requires selecting an account, do so in your own logged-in session. It prints a `*.workers.dev` URL after deployment. Ensure your account allows Workers AI on the free tier.
 
-**POST `/image`**
+**Alternative dashboard approach:** Create a Worker in Cloudflare Workers & Pages, paste `backend/cloudflare-worker.js` in Edit Code, deploy, then add a **Workers AI binding named `AI`** and **Rate Limiting binding named `RATE_LIMITER`** with an approximate limit of 8 requests/60s. Add `ALLOWED_ORIGIN` = `https://rabiul009-shams.github.io`. Dashboard settings must match `backend/wrangler.jsonc`. Using the CLI above is easier because it configures both bindings.
 
-```json
-{"prompt":"A watercolor village scene at sunrise"}
+### Step 3 — Connect your website
+
+Open your site: <https://rabiul009-shams.github.io/Question-koro/>.
+
+Open **Settings → AI connection**, paste:
+
+```
+https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/chat
 ```
 
-Returns `{"image":"data:image/png;base64,...","caption":"Image generated by Question koro"}`.
+Replace the placeholder with the actual URL printed by Cloudflare, append `/chat`, and save. Start a new chat and ask:
 
-The response is a base64 PNG returned to the browser; if using a different provider/backend, normalize your response to this format. Avoid caching generated images or recording sensitive prompts unless the user consents. `backend/cloudflare-worker.js` is an **educational starter**: not a hardened public API service.
+> বাংলাদেশ সম্পর্কে ৫টি তথ্য বলো।
 
-## Publish to GitHub Pages
+You should see a real model response. If you see demo replies, the Worker endpoint was not saved or is inaccessible.
 
-1. Create a public repository named `Question-koro`.
-2. Upload `index.html`, `assets/`, `.nojekyll`, and optionally `backend/` as source documentation.
-3. Under Settings → Pages, choose Deploy from branch → `main` → `/(root)`.
-4. Open `https://YOUR_USERNAME.github.io/Question-koro/`.
+### What happens on each question
 
-Backend/ code is **not executed on GitHub Pages**. Deploy it separately to a Worker or other serverless platform. Never put secrets in the repo.
+1. Browser submits recent chat messages to the deployed Worker.
+2. Worker checks the origin, applies per-IP rate limiting, and validates message size.
+3. Worker calls the `@cf/google/gemma-4-26b-a4b-it` AI model via its private `AI` binding.
+4. Response returns to the frontend as `{ "reply": "..." }`.
 
-## Keyboard shortcuts and privacy
+The backend requires no user-supplied secret. Your chat content *is sent to Cloudflare inference when the endpoint is enabled*. Do not send sensitive personal information in a public student demo. Browser chat history remains in your localStorage.
 
-- **Enter:** send message; **Shift + Enter:** newline; **Ctrl/Cmd + K:** new conversation.
-- Local chat history is stored in your device's browser localStorage; clearing browser storage removes it.
-- If you configure a backend, the sent text is transmitted to that server and its AI provider. Generated images are not stored in local history; download them if needed.
-- The microphone and speech playback are browser-dependent, and supported languages vary.
+## Free tier and public-site protection
 
-## CO2 / CO3 relevance
+- Cloudflare Workers AI currently documents a free allocation of **10,000 Neurons/day**, with model availability and limits subject to change.
+- The Worker also uses approximate per-IP rate limiting (8 requests/minute per Cloudflare location). This is **not strong authentication**; on a public website, add Cloudflare Turnstile or authentication and monitor usage before promoting widely.
+- CORS is a browser restriction, **not** proof that callers are authorized; non-browser clients may still call the Worker.
+- If the daily free allocation runs out, the backend may return a quota/capacity error until service becomes available again.
+- The `AI_MODEL` var and `ALLOWED_ORIGIN` are in `backend/wrangler.jsonc`. Do not add API secrets to this public repo.
 
-**CO2:** HTML, CSS, JavaScript, responsive interface, chatbot flow, conversation management, data persistence, interactive settings.
+## Image generation
 
-**CO3:** Multilingual model integration option, image-generation endpoint, improved user experience, optional voice controls and richer interactive behavior.
+**Not enabled in the free text-chat setup.** Image Mode is retained in the UI for a future image-provider integration, but `/image` returns HTTP 501 with an explicit message. Real image generation generally requires another model/service and may be charged. It is not simulated or misrepresented as generated content.
 
-**Disclaimer:** Question koro is an independent educational website, inspired by familiar chat layouts. Not affiliated with ChatGPT or OpenAI. It is not a substitute for verified expert advice.
+## Files
+
+- `index.html` — site
+- `assets/app.js` — chat UI and backend API integration
+- `assets/style.css` + `assets/monochrome.css` — premium design
+- `assets/favicon.svg` — app icon
+- `backend/cloudflare-worker.js` — free AI text backend
+- `backend/wrangler.jsonc` — Cloudflare bindings and limits
+- `.nojekyll` — GitHub Pages
+
+## Troubleshooting
+
+- **Demo mode:** Open Settings and paste the full deployed Worker URL ending in `/chat`.
+- **403 origin error:** `ALLOWED_ORIGIN` must be `https://rabiul009-shams.github.io` (no slash or repository path).
+- **503 binding error:** Confirm both `AI` and `RATE_LIMITER` are configured and deployed.
+- **429:** You hit the rate limit/free tier cap. Try later.
+- **502:** Check Worker logs and Cloudflare Workers AI service/model availability.
+- **Image Mode error:** Image generation is intentionally not supported by this free text-chat backend.
+
+## Lab Project 07
+
+CO2: Modern HTML/CSS/JavaScript responsive chatbot UI and interaction.
+
+CO3: Connects with a real language model through an API-capable Worker with multilingual AI answers and secure inference separation.
+
+## Official reference docs
+
+- <https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/>
+- <https://developers.cloudflare.com/workers-ai/platform/pricing/>
+- <https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/>
